@@ -1,0 +1,9 @@
+# GPU-capable TensorFlow environment (Linux / WSL2).
+# Native Windows TensorFlow >= 2.11 is CPU-only, so this benchmark runs in
+# WSL2 Ubuntu 24.04 with the Linux CUDA wheels.  Versions below are the ones
+# actually installed and verified on this laptop.
+tensorflow[and-cuda]==2.22.0
+keras==3.16.0
+numpy==2.5.5
+scikit-learn==1.10.0
+matplotlib==3.11.2

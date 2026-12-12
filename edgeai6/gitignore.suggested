@@ -1,0 +1,18 @@
+# Suggested additions only: do not overwrite an existing .gitignore.
+# Copy these lines into the repository's .gitignore if it does not already
+# contain equivalent entries.
+
+# UCI HAR dataset archives and extracted files
+UCI HAR Dataset/
+UCI HAR Dataset.zip
+**/UCI HAR Dataset/
+**/UCI HAR Dataset.zip
+
+# Benchmark outputs
+results/
+**/results/
+
+# Python cache / local environments
+__pycache__/
+*.pyc
+.venv/

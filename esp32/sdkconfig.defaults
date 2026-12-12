@@ -1,0 +1,31 @@
+# Original ESP32, 4 MB flash, 240 MHz, no PSRAM.
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_DIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+
+# Explicit partition table: app + har_test data partition.
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_PARTITION_TABLE_FILENAME="partitions.csv"
+
+# The measurement streams JSON for several minutes.  FreeRTOS yields between
+# windows, and the watchdogs are disabled so UART back-pressure cannot reset
+# the board in the middle of a test set.
+CONFIG_ESP_INT_WDT=n
+CONFIG_ESP_TASK_WDT_EN=n
+
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=12288
+CONFIG_FREERTOS_HZ=1000
+
+# UART0, 115200 8N1.
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_CONSOLE_UART_BAUDRATE=115200
+
+# No radios and no PSRAM.  APP_NO_BLOBS keeps the closed-source radio libraries
+# out of the link on Wi-Fi-capable targets.
+CONFIG_APP_NO_BLOBS=y
+CONFIG_BT_ENABLED=n
+CONFIG_SPIRAM=n

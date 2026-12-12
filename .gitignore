@@ -1,0 +1,43 @@
+# Build artifacts
+esp32/build/
+esp32/dependencies.lock
+*.bin
+*.elf
+*.map
+*.log
+*.o
+*.obj
+*.a
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# ESP-IDF build
+esp32/build/
+sdkconfig
+sdkconfig.old
+
+# Results (large binaries/images)
+results/esp32/images/*.bin
+results/esp32/backup/*.bin
+results/esp32/*/raw_serial.log
+results/models/*.tflite
+results/*.zip
+results/*.png
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# Submodules (vendored components)
+esp32/components/esp-tflite-micro
+esp32/components/esp-nn
